@@ -4,7 +4,12 @@
 > Link to our NeurIPS 2025 paper: [AutoDiscovery: Open-ended Scientific Discovery via Bayesian Surprise](https://openreview.net/pdf?id=kJqTkj2HhF)
 
 ## Imporant
-replace all instances of #@$%* with real api-key
+перед запуском заменить все вхождения #@$%* на openrouter key
+
+команда для запуска: 
+```
+python -m src.run --work_dir work --out_dir outputs --dataset_metadata data/meta_ожирение.json --n_experiments 16 --model openai/gpt-4o-mini --belief_model openai/gpt-4o-mini 
+```
 
 ## Installation
 
