@@ -3,6 +3,9 @@
 
 > Link to our NeurIPS 2025 paper: [AutoDiscovery: Open-ended Scientific Discovery via Bayesian Surprise](https://openreview.net/pdf?id=kJqTkj2HhF)
 
+## Imporant
+replace all instances of #@$%* with real api-key
+
 ## Installation
 
 Create the environment with:

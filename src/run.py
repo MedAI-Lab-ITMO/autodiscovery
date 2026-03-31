@@ -1,4 +1,9 @@
 import os
+import src.llm
+os.environ["OPENAI_API_KEY"] = src.llm.API_KEY
+os.environ["OPENAI_API_BASE"] = src.llm.BASE_URL
+os.environ["OPENAI_API_TYPE"] = "openai"
+
 import json
 from collections import defaultdict
 from time import time

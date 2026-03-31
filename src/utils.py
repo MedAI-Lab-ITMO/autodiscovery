@@ -5,20 +5,22 @@ from typing import List, Dict
 import numpy as np
 import boto3
 from pydantic import ValidationError
+
 from openai import OpenAI
+from src.llm import create_client
 
 
 def query_llm(
     messages: List[Dict[str, str]],
     n_samples: int,
-    model: str = "gpt-4o",
+    model: str = "openai/gpt-4o-mini",
     temperature: float | None = None,
     reasoning_effort: str | None = None,
     response_format=None,
     client: OpenAI = None,
 ):
     if client is None:
-        client = OpenAI()
+        client = create_client()
     is_reasoning_model = any(model.startswith(prefix) for prefix in ["o", "gpt-5"])
 
     n_samples_batch_size = 8 if is_reasoning_model else n_samples

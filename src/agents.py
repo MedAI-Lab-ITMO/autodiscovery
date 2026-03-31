@@ -11,6 +11,8 @@ from typing import List, Dict
 import autogen.agentchat.contrib.capabilities.transforms as transforms
 from autogen.agentchat.contrib.capabilities import transform_messages
 
+from src.llm import API_KEY, BASE_URL, create_client
+
 IMAGE_ANALYSIS_PATCH = """\
 import matplotlib.pyplot as plt
 import functools
@@ -18,8 +20,10 @@ from io import BytesIO
 import base64
 from openai import OpenAI
 
-
-client = OpenAI()
+client = OpenAI(
+    base_url="https://openrouter.ai/api/v1", 
+    api_key="#@$%*"
+)
 
 image_analyst_prompt = '''Please analyze the given plot image and provide the following:
 
@@ -64,8 +68,8 @@ def image_to_text():
                 }
             ]
             # Get image analysis from the LLM
-            response = client.chat.completions.create(
-                model="gpt-4o",
+            response = client.chat.completions.parse(
+                model="openai/gpt-4o-mini",
                 messages=messages,
                 max_tokens=1000,
             )
@@ -113,7 +117,9 @@ def get_openai_config(api_key: str | None = None, temperature: float | None = No
         "api_type": "openai",
         "model": model_name,
         "timeout": timeout,
-        "api_key": api_key,
+        # "api_key": api_key,
+        "api_key": API_KEY,
+        "base_url": BASE_URL,
         "max_retries": 3,
         "cache_seed": None  # Disabling caching also addresses this bug: https://github.com/ag2ai/ag2/issues/1103
     }

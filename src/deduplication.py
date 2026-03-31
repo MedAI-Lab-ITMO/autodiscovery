@@ -3,12 +3,13 @@ import copy
 import json
 import random
 import numpy as np
-from openai import OpenAI
 from scipy.cluster.hierarchy import linkage
 from pydantic import BaseModel, Field
 from tqdm import tqdm
 
 from src.utils import query_llm
+
+from src.llm import create_client
 
 
 class ArgParser(argparse.ArgumentParser):
@@ -75,7 +76,7 @@ def get_hypotheses(in_nodes_list):
     return node_list
 
 
-def get_embedding(texts, model="text-embedding-3-large", batch_size=128, client=None, n_attempts=1):
+def get_embedding(texts, model="openai/text-embedding-3-large", batch_size=128, client=None, n_attempts=1):
     """
     Compute embeddings for a list of texts using the OpenAI Embeddings API.
     Args:
@@ -86,7 +87,7 @@ def get_embedding(texts, model="text-embedding-3-large", batch_size=128, client=
         numpy.ndarray: An array of embeddings for the input texts.
     """
     if client is None:
-        client = OpenAI()
+        client = create_client()
     all_embeddings = []
     for attempt in range(n_attempts):
         try:

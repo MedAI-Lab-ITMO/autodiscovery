@@ -126,7 +126,7 @@ def get_dataset_description(dataset_metadata_path: str) -> str:
         description.append(f"Dataset Name: {dataset['name']}")
         description.append(f"Dataset Description: {dataset['description']}")
         description.append("\n### COLUMNS: ###")
-        for col in dataset['columns']['raw']:
+        for col in dataset['columns']:#['raw']:
             description.append(f"\n{col['name']}:")
             description.append(f"  {col['description']}")
 

@@ -9,7 +9,7 @@ class ArgParser(argparse.ArgumentParser):
         self.add_argument('--out_dir', type=str, required=True, help='Output directory for logs.')
         self.add_argument("--model", type=str, default="o4-mini",
                           help="LLM to use for all agents (except belief distribution agent).")
-        self.add_argument("--belief_model", type=str, default="gpt-4o",
+        self.add_argument("--belief_model", type=str, default="openai/gpt-4o-mini",
                           help="LLM to use for belief distribution agent.")
         self.add_argument("--user_query", type=str,
                           help="Custom user query to condition experiment generation during exploration.")
